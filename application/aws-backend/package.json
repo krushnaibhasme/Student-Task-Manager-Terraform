@@ -1,0 +1,18 @@
+{
+  "name": "student-task-manager-aws-backend",
+  "version": "1.0.0",
+  "description": "Student Task Management Application Backend for AWS (EC2 / RDS / DynamoDB / Lambda)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5"
+  },
+  "keywords": ["aws", "terraform", "iac", "student-task-manager"],
+  "author": "AWS Student Developer",
+  "license": "MIT"
+}

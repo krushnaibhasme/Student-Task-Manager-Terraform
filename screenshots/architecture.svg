@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="100%" height="100%" style="background:#0f172a; font-family:'Segoe UI', Inter, -apple-system, sans-serif;">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="cfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="tfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#844fba"/>
+      <stop offset="100%" stop-color="#5c4ee5"/>
+    </linearGradient>
+    <linearGradient id="kvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Title & Subtitle -->
+  <text x="500" y="45" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700" letter-spacing="-0.5">Automated Deployment of a Serverless Student Task Management Application</text>
+  <text x="500" y="75" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="500">Terraform-Based Infrastructure as Code &bull; Cloudflare Workers &bull; Workers KV &bull; GitHub Actions</text>
+
+  <!-- Section 1: CI/CD & IaC Pipeline -->
+  <rect x="50" y="120" width="260" height="440" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="50" y="120" width="260" height="42" rx="14" fill="#334155"/>
+  <text x="180" y="147" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">CI/CD &amp; Infrastructure as Code</text>
+
+  <!-- Developer Card -->
+  <rect x="75" y="180" width="210" height="70" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="180" y="210" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Developer Git Push</text>
+  <text x="180" y="230" text-anchor="middle" fill="#64748b" font-size="11">feature / bugfix / main</text>
+
+  <!-- Arrow down -->
+  <line x1="180" y1="250" x2="180" y2="280" stroke="#818cf8" stroke-width="2" stroke-dasharray="4,4"/>
+  <polygon points="176,280 184,280 180,288" fill="#818cf8"/>
+
+  <!-- GitHub Actions Card -->
+  <rect x="75" y="290" width="210" height="85" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <text x="180" y="318" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">GitHub Actions CI/CD</text>
+  <text x="180" y="338" text-anchor="middle" fill="#94a3b8" font-size="11">&bull; Validate &amp; Check JS</text>
+  <text x="180" y="354" text-anchor="middle" fill="#94a3b8" font-size="11">&bull; Terraform Plan &amp; Apply</text>
+
+  <!-- Arrow down -->
+  <line x1="180" y1="375" x2="180" y2="405" stroke="#818cf8" stroke-width="2" stroke-dasharray="4,4"/>
+  <polygon points="176,405 184,405 180,413" fill="#818cf8"/>
+
+  <!-- Terraform Engine Card -->
+  <rect x="75" y="415" width="210" height="115" rx="10" fill="url(#tfGrad)"/>
+  <text x="180" y="445" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Terraform IaC</text>
+  <text x="180" y="468" text-anchor="middle" fill="#e0e7ff" font-size="11">&bull; cloudflare/cloudflare v4</text>
+  <text x="180" y="488" text-anchor="middle" fill="#e0e7ff" font-size="11">&bull; Provisions KV Namespace</text>
+  <text x="180" y="508" text-anchor="middle" fill="#e0e7ff" font-size="11">&bull; Deploys Worker &amp; Route</text>
+
+  <!-- Connector Line from Terraform to Cloudflare Edge -->
+  <path d="M 285 470 L 370 470 L 370 340 L 410 340" fill="none" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <polygon points="410,335 422,340 410,345" fill="#f97316"/>
+  <rect x="300" y="375" width="95" height="22" rx="4" fill="#0f172a" stroke="#f97316" stroke-width="1"/>
+  <text x="347" y="390" text-anchor="middle" fill="#fed7aa" font-size="10" font-weight="600">Terraform API</text>
+
+  <!-- Section 2: Cloudflare Serverless Edge -->
+  <rect x="420" y="120" width="270" height="440" rx="14" fill="#1e293b" stroke="#f97316" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="420" y="120" width="270" height="42" rx="14" fill="#c2410c"/>
+  <text x="555" y="147" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Cloudflare Edge Network</text>
+
+  <!-- Worker Container -->
+  <rect x="440" y="180" width="230" height="190" rx="10" fill="url(#primaryGrad)"/>
+  <text x="555" y="210" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">Serverless Worker</text>
+  <text x="555" y="230" text-anchor="middle" fill="#c7d2fe" font-size="11">V8 Isolate &bull; 0ms Cold Starts</text>
+
+  <rect x="455" y="245" width="200" height="50" rx="6" fill="#1e1b4b"/>
+  <text x="555" y="266" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="600">Frontend Asset Delivery</text>
+  <text x="555" y="283" text-anchor="middle" fill="#e0e7ff" font-size="10">HTML5 &bull; CSS3 &bull; Vanilla JS</text>
+
+  <rect x="455" y="305" width="200" height="50" rx="6" fill="#1e1b4b"/>
+  <text x="555" y="326" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="600">REST API Engine</text>
+  <text x="555" y="343" text-anchor="middle" fill="#e0e7ff" font-size="10">GET / POST / PUT / PATCH / DELETE</text>
+
+  <!-- Arrow between Worker and KV -->
+  <line x1="555" y1="370" x2="555" y2="400" stroke="#06b6d4" stroke-width="2.5"/>
+  <polygon points="550,400 560,400 555,408" fill="#06b6d4"/>
+  <text x="585" y="390" fill="#67e8f9" font-size="10" font-weight="600">Binding</text>
+
+  <!-- Workers KV Store -->
+  <rect x="440" y="410" width="230" height="120" rx="10" fill="url(#kvGrad)"/>
+  <text x="555" y="438" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Workers KV Storage</text>
+  <text x="555" y="458" text-anchor="middle" fill="#e0f2fe" font-size="11">Global High-Performance Key-Value</text>
+  <rect x="455" y="470" width="200" height="45" rx="6" fill="#0c4a6e"/>
+  <text x="555" y="488" text-anchor="middle" fill="#bae6fd" font-size="10" font-family="monospace">Key: task:{uuid}</text>
+  <text x="555" y="504" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="monospace">Value: JSON Task Object</text>
+
+  <!-- Connector Line between Worker and Client -->
+  <path d="M 670 275 L 750 275" fill="none" stroke="#818cf8" stroke-width="2.5"/>
+  <polygon points="745,270 755,275 745,280" fill="#818cf8"/>
+  <polygon points="675,270 665,275 675,280" fill="#818cf8"/>
+  <rect x="680" y="250" width="60" height="20" rx="4" fill="#0f172a" stroke="#818cf8" stroke-width="1"/>
+  <text x="710" y="264" text-anchor="middle" fill="#c7d2fe" font-size="10" font-weight="600">HTTPS</text>
+
+  <!-- Section 3: End User / Student Browser -->
+  <rect x="755" y="120" width="200" height="440" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="755" y="120" width="200" height="42" rx="14" fill="#334155"/>
+  <text x="855" y="147" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Student Browser</text>
+
+  <!-- Browser Card Content -->
+  <rect x="775" y="180" width="160" height="180" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="775" y="180" width="160" height="24" rx="8" fill="#334155"/>
+  <circle cx="788" cy="192" r="3.5" fill="#ef4444"/>
+  <circle cx="798" cy="192" r="3.5" fill="#f59e0b"/>
+  <circle cx="808" cy="192" r="3.5" fill="#10b981"/>
+
+  <text x="855" y="225" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Student Task Manager</text>
+  <text x="855" y="245" text-anchor="middle" fill="#94a3b8" font-size="10">&bull; Live Task Metrics</text>
+  <text x="855" y="265" text-anchor="middle" fill="#94a3b8" font-size="10">&bull; Filter by Course</text>
+  <text x="855" y="285" text-anchor="middle" fill="#94a3b8" font-size="10">&bull; Real-time Search</text>
+  <text x="855" y="305" text-anchor="middle" fill="#94a3b8" font-size="10">&bull; 1-Click Status Toggle</text>
+  <text x="855" y="325" text-anchor="middle" fill="#94a3b8" font-size="10">&bull; Modal Add / Edit</text>
+  <text x="855" y="345" text-anchor="middle" fill="#94a3b8" font-size="10">&bull; Instant KV Sync</text>
+
+  <!-- Zero Cold Start Badge -->
+  <rect x="775" y="380" width="160" height="60" rx="8" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1"/>
+  <text x="855" y="405" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">&lt; 50ms Edge Latency</text>
+  <text x="855" y="423" text-anchor="middle" fill="#a7f3d0" font-size="10">Zero Origin Server Cost</text>
+
+  <!-- IaC Badge -->
+  <rect x="775" y="460" width="160" height="65" rx="8" fill="#4f46e5" fill-opacity="0.15" stroke="#818cf8" stroke-width="1"/>
+  <text x="855" y="485" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="700">100% Terraform IaC</text>
+  <text x="855" y="503" text-anchor="middle" fill="#c7d2fe" font-size="10">Zero Manual Config</text>
+
+  <!-- Bottom Legend -->
+  <text x="500" y="590" text-anchor="middle" fill="#64748b" font-size="12">Designed for scalability, low-latency, and zero idle cost across 300+ Cloudflare edge data centers.</text>
+</svg>

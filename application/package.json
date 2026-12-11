@@ -1,0 +1,20 @@
+{
+  "name": "student-task-manager-application",
+  "version": "1.0.0",
+  "description": "Serverless Student Task Management Application for Cloudflare Workers & KV",
+  "main": "worker.js",
+  "scripts": {
+    "build": "node build.js",
+    "check": "node --check worker.js",
+    "test": "node --check worker.js"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "workers-kv",
+    "serverless",
+    "student-tasks",
+    "terraform"
+  ],
+  "author": "",
+  "license": "MIT"
+}

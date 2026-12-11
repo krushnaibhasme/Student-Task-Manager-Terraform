@@ -1,0 +1,1737 @@
+MINI PROJECT ON INFRASTRUCTURE AS CODE (IaC)
+
+Project Title
+
+Automated Deployment of a Serverless Student Task Management Application Using Terraform
+
+1. Problem Statement
+
+Modern cloud applications require multiple infrastructure components such as compute services, storage, application configuration, environment variables, networking, and deployment settings.
+
+Traditionally, these resources may be created manually using a cloud provider's graphical dashboard. Manual configuration creates several problems:
+
+It is difficult to reproduce the same infrastructure.
+
+Human errors can occur during configuration.
+
+Configuration changes are difficult to track.
+
+Recreating infrastructure after failure requires manual effort.
+
+Multiple development teams may create inconsistent environments.
+
+Infrastructure configuration cannot easily be version-controlled.
+
+Destroying and recreating an environment becomes time-consuming.
+
+Infrastructure as Code (IaC) solves these problems by representing infrastructure configuration in source-code files.
+
+In this mini project, students are required to design and deploy a small Student Task Management Application using Terraform as the Infrastructure as Code tool.
+
+The application must be deployed on Cloudflare Workers, and task information must be stored using Cloudflare Workers KV.
+
+Students must not manually create the required Worker or KV namespace through the Cloudflare dashboard. These resources must be provisioned using Terraform.
+
+The project must demonstrate the complete Infrastructure as Code lifecycle:
+
+Define Infrastructure
+
+↓
+
+Initialize Terraform
+
+↓
+
+Validate Configuration
+
+↓
+
+Generate Execution Plan
+
+↓
+
+Provision Infrastructure
+
+↓
+
+Deploy Application
+
+↓
+
+Modify Infrastructure
+
+↓
+
+Update Infrastructure
+
+↓
+
+Destroy Infrastructure
+
+↓
+
+Recreate Infrastructure
+
+Students must also store the project in GitHub and implement a basic CI/CD workflow using GitHub Actions.
+
+2. Project Scenario
+
+Assume that a college wants to provide students with a simple online application for managing academic tasks.
+
+A student should be able to maintain tasks such as:
+
+Complete Cloud Computing Assignment
+
+Prepare Project Presentation
+
+Submit Final Year Project Report
+
+Attend Project Viva
+
+Upload Laboratory Assignment
+
+Each task should contain information such as:
+
+Task ID
+
+Task Title
+
+Priority
+
+Status
+
+Created Date
+
+Example:
+
+Task ID   : T101
+
+Title     : Submit Cloud Computing Assignment
+
+Priority  : High
+
+Status    : Pending
+
+Instead of manually creating the cloud infrastructure required for this application, the entire infrastructure must be defined and deployed using Terraform.
+
+3. Main Objective
+
+The main objective of the project is:
+
+To design, provision, deploy, modify, destroy, and recreate a serverless cloud application infrastructure using Terraform-based Infrastructure as Code.
+
+4. Learning Objectives
+
+After completing the mini project, students should be able to:
+
+Explain the concept of Infrastructure as Code.
+
+Understand declarative infrastructure configuration.
+
+Install and configure Terraform.
+
+Configure a Terraform cloud provider.
+
+Create cloud resources through Terraform.
+
+Understand Terraform state management.
+
+Use Terraform variables and outputs.
+
+Provision serverless compute infrastructure.
+
+Provision cloud storage using Terraform.
+
+connect an application to cloud storage.
+
+Use Git for infrastructure version control.
+
+Implement basic CI/CD for infrastructure deployment.
+
+Understand the difference between manual deployment and IaC deployment.
+
+Modify existing infrastructure through Terraform.
+
+Destroy and recreate infrastructure automatically.
+
+5. Technologies to Be Used
+
+Component
+
+Technology
+
+Infrastructure as Code
+
+Terraform
+
+Cloud Platform
+
+Cloudflare
+
+Compute
+
+Cloudflare Workers
+
+Data Storage
+
+Cloudflare Workers KV
+
+Application
+
+HTML, CSS and JavaScript
+
+API
+
+JavaScript/Cloudflare Worker
+
+Version Control
+
+Git
+
+Repository
+
+GitHub
+
+CI/CD
+
+GitHub Actions
+
+Cloudflare officially supports Terraform and its Terraform provider for managing Workers resources. Workers KV is available on both Free and Paid plans.
+
+6. Cost Requirement
+
+Students should use the Cloudflare Free plan.
+
+At the time this project specification was prepared, the Cloudflare Workers Free plan provides up to 100,000 Worker requests per day, which is sufficient for this academic mini project.
+
+Students should therefore not need to purchase a virtual machine or paid cloud service for normal project experimentation.
+
+7. Proposed System Architecture
+
+STUDENT
+
+|
+
+|
+
+v
+
+Web Browser
+
+|
+
+v
+
+Cloudflare Worker
+
+/             \
+
+/               \
+
+v                 v
+
+Web Interface        REST API
+
+|
+
+v
+
+Cloudflare Workers KV
+
+|
+
+v
+
+Task Records
+
+The infrastructure itself must be provisioned as:
+
+GitHub Repository
+
+|
+
+|
+
+v
+
+Terraform
+
+|
+
+---------------------
+
+|                   |
+
+v                   v
+
+Cloudflare Worker       Workers KV
+
+|
+
+v
+
+Student Task Manager
+
+After CI/CD is implemented:
+
+Student modifies code
+
+↓
+
+git push
+
+↓
+
+GitHub Repository
+
+↓
+
+GitHub Actions
+
+↓
+
+Terraform
+
+↓
+
+Cloudflare
+
+↓
+
+Updated Application
+
+8. Functional Requirements
+
+The Task Management Application must provide at least the following functions.
+
+FR1: Add Task
+
+A user must be able to create a new task.
+
+Example:
+
+Task Title : Complete Cloud Assignment
+
+Priority   : High
+
+Status     : Pending
+
+FR2: View Tasks
+
+The application must display stored tasks.
+
+Example:
+
+---------------------------------------------
+
+ID       Task                  Priority Status
+
+---------------------------------------------
+
+T101     Cloud Assignment      High     Pending
+
+T102     Project Report        Medium   Completed
+
+FR3: Update Task
+
+A user must be able to change the status of a task.
+
+Example:
+
+Before:
+
+T101
+
+Cloud Assignment
+
+Pending
+
+After update:
+
+T101
+
+Cloud Assignment
+
+Completed
+
+FR4: Delete Task
+
+A user must be able to remove an existing task.
+
+FR5: Persistent Storage
+
+Tasks should be stored in Cloudflare Workers KV.
+
+9. Required REST API
+
+Students should implement the following minimum API endpoints.
+
+Create Task
+
+POST /api/tasks
+
+Example input:
+
+{
+
+"title": "Submit Project Report",
+
+"priority": "High",
+
+"status": "Pending"
+
+}
+
+Get All Tasks
+
+GET /api/tasks
+
+Get Individual Task
+
+GET /api/tasks/{id}
+
+Example:
+
+GET /api/tasks/T101
+
+Update Task
+
+PUT /api/tasks/{id}
+
+Delete Task
+
+DELETE /api/tasks/{id}
+
+10. Infrastructure Requirements
+
+The following infrastructure must be managed using Terraform.
+
+Terraform
+
+|
+
++---- Cloudflare Worker
+
+|
+
++---- Workers KV Namespace
+
+|
+
++---- Worker/KV Binding
+
+|
+
++---- Configuration / Variables
+
+Students should not receive full credit if these resources are created manually from the Cloudflare dashboard.
+
+11. Prerequisites
+
+Before starting the project, students should have:
+
+A laptop/Desktop computer
+
+Internet connection
+
+Git installed
+
+GitHub account
+
+Cloudflare account
+
+Terraform installed
+
+VS Code or another editor
+
+Basic knowledge of HTML
+
+Basic knowledge of JavaScript
+
+Basic understanding of REST APIs
+
+Basic command-line knowledge
+
+12. STEP-BY-STEP IMPLEMENTATION
+
+STEP 1: Create a Cloudflare Account
+
+Create a Cloudflare account.
+
+Students should verify that they can access:
+
+Cloudflare Dashboard
+
+↓
+
+Workers & Pages
+
+Do not manually create the final project infrastructure from the dashboard.
+
+The dashboard may be used for viewing and verifying resources created by Terraform.
+
+STEP 2: Install Terraform
+
+Install Terraform on the system.
+
+After installation execute:
+
+terraform --version
+
+Expected result:
+
+Terraform vX.X.X
+
+Students must take a screenshot showing the successfully installed Terraform version.
+
+Cloudflare's current Terraform documentation also instructs students to install Terraform before using its provider.
+
+STEP 3: Install Git
+
+Verify Git installation:
+
+git --version
+
+Example:
+
+git version 2.x.x
+
+STEP 4: Create Project Directory
+
+Create the following project folder:
+
+student-task-manager-iac
+
+Suggested structure:
+
+student-task-manager-iac/
+
+│
+
+├── terraform/
+
+│   ├── providers.tf
+
+│   ├── main.tf
+
+│   ├── variables.tf
+
+│   ├── outputs.tf
+
+│   └── terraform.tfvars.example
+
+│
+
+├── application/
+
+│   ├── worker.js
+
+│   ├── index.html
+
+│   ├── style.css
+
+│   └── script.js
+
+│
+
+├── .github/
+
+│   └── workflows/
+
+│       └── deploy.yml
+
+│
+
+├── screenshots/
+
+│
+
+├── .gitignore
+
+│
+
+└── README.md
+
+STEP 5: Create Cloudflare API Token
+
+Generate a Cloudflare API token having only the permissions necessary for the project.
+
+The token must not be written directly inside:
+
+main.tf
+
+or
+
+providers.tf
+
+Students should use environment variables or GitHub Secrets.
+
+Cloudflare's IaC documentation specifies the use of an account ID and API token for Workers IaC deployment.
+
+STEP 6: Configure Terraform Provider
+
+Create:
+
+providers.tf
+
+Students must configure the official Cloudflare Terraform provider.
+
+Conceptually:
+
+Terraform
+
+↓
+
+Cloudflare Provider
+
+↓
+
+Cloudflare Account
+
+Students should study:
+
+terraform {
+
+required_providers {
+
+...
+
+}
+
+}
+
+and understand why providers are required.
+
+STEP 7: Declare Variables
+
+Create:
+
+variables.tf
+
+At minimum, variables should be used for configuration such as:
+
+Cloudflare Account ID
+
+Application Name
+
+KV Namespace Name
+
+Environment
+
+Example conceptual variables:
+
+account_id
+
+worker_name
+
+kv_namespace_name
+
+environment
+
+Students should not repeatedly hard-code configuration values.
+
+STEP 8: Create KV Namespace Through Terraform
+
+Students must define a Terraform resource for a Workers KV namespace.
+
+The namespace may be called:
+
+student_tasks
+
+Conceptually:
+
+Terraform
+
+↓
+
+Cloudflare Provider
+
+↓
+
+Create KV Namespace
+
+↓
+
+student_tasks
+
+After deployment, students should verify the resource through the Cloudflare dashboard.
+
+Workers KV provides global key-value storage accessible from Workers.
+
+STEP 9: Develop the Cloudflare Worker
+
+Create:
+
+application/worker.js
+
+The Worker should perform two functions:
+
+1. Serve/respond to application requests
+
+2. Perform CRUD operations on Workers KV
+
+Students should implement logic corresponding to:
+
+GET
+
+POST
+
+PUT
+
+DELETE
+
+STEP 10: Connect Worker with KV
+
+The Cloudflare Worker must be connected to the KV namespace through a binding.
+
+Conceptually:
+
+Worker
+
+|
+
+|
+
++------ TASKS_KV
+
+|
+
+v
+
+Workers KV
+
+For example, application code should be able to perform operations conceptually similar to:
+
+TASKS_KV.put(...)
+
+TASKS_KV.get(...)
+
+TASKS_KV.list(...)
+
+TASKS_KV.delete(...)
+
+Cloudflare documents Worker bindings for accessing KV namespaces.
+
+STEP 11: Create Terraform Output
+
+Create:
+
+outputs.tf
+
+Terraform should return useful information after successful deployment.
+
+For example:
+
+Worker Name
+
+KV Namespace ID
+
+Application URL
+
+Students should understand the purpose of Terraform outputs.
+
+STEP 12: Initialize Terraform
+
+Open terminal in the Terraform directory.
+
+Execute:
+
+terraform init
+
+Students should observe Terraform downloading the required provider.
+
+The following message or equivalent should appear:
+
+Terraform has been successfully initialized!
+
+Evidence Required
+
+Screenshot of successful:
+
+terraform init
+
+STEP 13: Format Terraform Code
+
+Execute:
+
+terraform fmt
+
+Students should explain:
+
+terraform fmt formats Terraform configuration into a standard style.
+
+STEP 14: Validate Terraform Configuration
+
+Execute:
+
+terraform validate
+
+Expected result:
+
+Success! The configuration is valid.
+
+Evidence Required
+
+Screenshot of:
+
+terraform validate
+
+STEP 15: Generate Terraform Plan
+
+Execute:
+
+terraform plan
+
+Students must carefully study the output.
+
+The output should indicate resources similar to:
+
+Plan:
+
++ Worker
+
++ KV Namespace
+
++ Worker/KV configuration
+
+Students should understand the symbols:
+
++ create
+
+~ modify
+
+- destroy
+
+Evidence Required
+
+Screenshot of the Terraform plan.
+
+Students must mark/highlight which resources Terraform intends to create.
+
+STEP 16: Provision Infrastructure
+
+Execute:
+
+terraform apply
+
+Terraform will display the execution plan.
+
+Confirm the operation when required.
+
+Expected result:
+
+Apply complete!
+
+Evidence Required
+
+Students must submit screenshots showing:
+
+terraform apply
+
+Worker resource
+
+KV namespace
+
+STEP 17: Verify Infrastructure
+
+Students must verify that the following resources exist:
+
+Cloudflare Worker
+
+Workers KV Namespace
+
+Worker-KV Binding
+
+They may use the Cloudflare dashboard for verification, but the resources must have been created using Terraform.
+
+STEP 18: Test the Application
+
+Open the deployed application.
+
+Create a task:
+
+Task:
+
+Prepare Final Year Project Presentation
+
+Priority:
+
+High
+
+Status:
+
+Pending
+
+Verify that the task appears.
+
+STEP 19: Test CRUD Operations
+
+Students must demonstrate the following test cases.
+
+Test Case 1
+
+Create Task.
+
+Expected result:
+
+Task successfully created.
+
+Test Case 2
+
+Read Task.
+
+Expected result:
+
+Previously created task is displayed.
+
+Test Case 3
+
+Update Task.
+
+Change:
+
+Pending
+
+to:
+
+Completed
+
+Expected result:
+
+Status changed successfully.
+
+Test Case 4
+
+Delete Task.
+
+Expected result:
+
+Task removed successfully.
+
+STEP 20: Examine Terraform State
+
+Execute:
+
+terraform show
+
+Students should identify infrastructure resources stored in the Terraform state.
+
+They should understand that Terraform uses state information to map configuration to real infrastructure.
+
+Cloudflare specifically warns that resources managed by Terraform should generally not also be modified manually, because doing so can cause state/configuration problems.
+
+STEP 21: Perform Infrastructure Modification Experiment
+
+Students must now demonstrate an important IaC feature.
+
+Change one infrastructure configuration.
+
+For example:
+
+worker_name
+
+OR
+
+environment variable
+
+OR
+
+application configuration
+
+Run:
+
+terraform plan
+
+Students should observe the difference between the current infrastructure and desired infrastructure.
+
+Then execute:
+
+terraform apply
+
+Verify that the change has been applied.
+
+STEP 22: Version Control Using Git
+
+Initialize Git repository:
+
+git init
+
+Add files:
+
+git add .
+
+Commit:
+
+git commit -m "Initial IaC project"
+
+Create an empty GitHub repository and push the project.
+
+Students must maintain meaningful commits.
+
+Example:
+
+Initial Terraform configuration
+
+Added KV namespace
+
+Added Worker
+
+Added Worker KV binding
+
+Added CRUD API
+
+Added GitHub Actions
+
+Updated application
+
+STEP 23: Protect Sensitive Information
+
+The following must NOT be committed to GitHub:
+
+API Tokens
+
+Secret Keys
+
+Passwords
+
+Sensitive tfvars files
+
+Terraform state containing sensitive values
+
+Add appropriate files to:
+
+.gitignore
+
+Students should explain why secrets should not be stored directly in a public Git repository.
+
+STEP 24: Configure GitHub Secrets
+
+Open the GitHub repository.
+
+Navigate to repository configuration for:
+
+Secrets and Variables
+
+↓
+
+Actions
+
+Add the required Cloudflare credentials.
+
+For example:
+
+CLOUDFLARE_API_TOKEN
+
+CLOUDFLARE_ACCOUNT_ID
+
+These secrets should be accessed by GitHub Actions during deployment.
+
+STEP 25: Create CI/CD Workflow
+
+Create:
+
+.github/workflows/deploy.yml
+
+The CI/CD workflow should perform operations such as:
+
+Checkout repository
+
+↓
+
+Install Terraform
+
+↓
+
+terraform init
+
+↓
+
+terraform validate
+
+↓
+
+terraform plan
+
+↓
+
+terraform apply
+
+The exact deployment strategy should be documented by the student.
+
+STEP 26: Trigger Automatic Deployment
+
+Modify the application.
+
+For example, change:
+
+Student Task Manager
+
+to:
+
+Cloud-Based Student Task Manager
+
+Commit:
+
+git add .
+
+git commit -m "Update application title"
+
+Push:
+
+git push
+
+GitHub Actions should start automatically.
+
+Students must show:
+
+GitHub Push
+
+↓
+
+GitHub Actions
+
+↓
+
+Terraform
+
+↓
+
+Cloudflare
+
+↓
+
+Deployment
+
+Evidence Required
+
+Screenshot of successful GitHub Actions execution.
+
+STEP 27: Demonstrate Terraform Destroy
+
+Students must demonstrate removal of the environment.
+
+Execute:
+
+terraform plan -destroy
+
+Observe resources proposed for removal.
+
+Then execute:
+
+terraform destroy
+
+Verify that Terraform removes the infrastructure.
+
+Evidence Required
+
+Screenshot showing:
+
+Destroy complete!
+
+STEP 28: Verify Resource Removal
+
+Students should verify that the project Worker/resources have been removed.
+
+This demonstrates that the infrastructure lifecycle is controlled through source code rather than manual cloud configuration.
+
+STEP 29: Recreate Entire Infrastructure
+
+This is one of the most important experiments in the project.
+
+Without manually creating resources, run:
+
+terraform plan
+
+followed by:
+
+terraform apply
+
+The entire environment should be recreated.
+
+Students must explain:
+
+Because the required infrastructure is declared in Terraform configuration files, Terraform can reproduce the environment automatically.
+
+30. Mandatory IaC Demonstration
+
+During the final project evaluation, every group must perform the following demonstration:
+
+1. Show Terraform source code.
+
+2. Run terraform validate.
+
+3. Run terraform plan.
+
+4. Explain resources shown in the plan.
+
+5. Run terraform apply.
+
+6. Show Worker created.
+
+7. Show KV created.
+
+8. Open deployed application.
+
+9. Add a task.
+
+10. Retrieve the task.
+
+11. Update the task.
+
+12. Delete the task.
+
+13. Modify Terraform configuration.
+
+14. Run terraform plan again.
+
+15. Explain the detected difference.
+
+16. Apply the modification.
+
+17. Show GitHub repository.
+
+18. Show GitHub Actions pipeline.
+
+19. Run terraform destroy.
+
+20. Demonstrate that infrastructure can be recreated.
+
+31. Expected Final Architecture
+
+Developer / Student
+
+|
+
+|
+
+Git Push
+
+|
+
+v
+
+GitHub Repository
+
+|
+
+v
+
+GitHub Actions
+
+|
+
+v
+
+Terraform
+
+|
+
+Cloudflare Provider
+
+|
+
++----------+-----------+
+
+|                      |
+
+v                      v
+
+Cloudflare Worker          Workers KV
+
+|                      |
+
++----------+-----------+
+
+|
+
+v
+
+Student Task Manager
+
+|
+
+v
+
+End User
+
+32. Mandatory Project Deliverables
+
+Each student/group must submit:
+
+A. Source Code
+
+Complete project source code.
+
+B. Terraform Configuration
+
+Including:
+
+providers.tf
+
+main.tf
+
+variables.tf
+
+outputs.tf
+
+C. Application Code
+
+Including Worker/API and frontend code.
+
+D. GitHub Repository
+
+Repository containing complete project history.
+
+E. CI/CD Configuration
+
+.github/workflows/deploy.yml
+
+F. Screenshots
+
+At least screenshots of:
+
+Terraform installation
+
+terraform init
+
+terraform validate
+
+terraform plan
+
+terraform apply
+
+Cloudflare Worker
+
+Workers KV
+
+Working web application
+
+Create operation
+
+Update operation
+
+Delete operation
+
+GitHub repository
+
+GitHub Actions execution
+
+terraform destroy
+
+Infrastructure recreation
+
+G. Mini Project Report
+
+Recommended report structure:
+
+Chapter 1 – Introduction
+
+Chapter 2 – Background of Cloud Computing and IaC
+
+Chapter 3 – Problem Statement
+
+Chapter 4 – Proposed Architecture
+
+Chapter 5 – Technologies Used
+
+Chapter 6 – Terraform Configuration
+
+Chapter 7 – Application Implementation
+
+Chapter 8 – CI/CD Implementation
+
+Chapter 9 – Testing and Results
+
+Chapter 10 – Conclusion and Future Scope
+
+33. Minimum Requirements for Project Acceptance
+
+A project will be considered successfully completed only if:
+
+Terraform configuration executes successfully.
+
+At least two cloud infrastructure components are provisioned.
+
+Worker is created through Terraform.
+
+KV storage is created through Terraform.
+
+Application communicates with KV.
+
+CRUD functionality is demonstrated.
+
+Source code is maintained using Git.
+
+Project is stored in GitHub.
+
+Infrastructure modification is demonstrated.
+
+terraform destroy is demonstrated.
+
+Infrastructure recreation is demonstrated.
+
+34. Additional Features for Higher Marks
+
+Students who complete the core project can implement additional features such as:
+
+User Login
+
+Task Categories
+
+Task Deadline
+
+Search Tasks
+
+Filter Tasks
+
+Priority-Based Sorting
+
+Task Completion Statistics
+
+Multiple Environments
+
+dev
+
+test
+
+production
+
+A particularly useful IaC enhancement would be:
+
+terraform/
+
+|
+
++---- dev
+
+|
+
++---- test
+
+|
+
++---- production
+
+Students can demonstrate how the same infrastructure code can create multiple environments.
+
+35. Advanced IaC Extension
+
+Students seeking additional marks can investigate Terraform modules.
+
+Example:
+
+modules/
+
+|
+
++--- worker/
+
+|
+
++--- kv/
+
+Then infrastructure can be organized as reusable components.
+
+This introduces students to the concept:
+
+Reusable Infrastructure
+
+↓
+
+Terraform Modules
+
+↓
+
+Standardized Deployment
+
+36. Suggested Evaluation Scheme
+
+Component
+
+Marks
+
+Understanding of problem and architecture
+
+10
+
+Terraform configuration
+
+20
+
+Cloud infrastructure deployment
+
+15
+
+Worker and KV integration
+
+10
+
+Application functionality
+
+10
+
+Git and GitHub usage
+
+10
+
+CI/CD implementation
+
+10
+
+IaC modify/destroy/recreate demonstration
+
+10
+
+Viva and documentation
+
+5
+
+Total
+
+100
+
+37. Important Evaluation Condition
+
+Students should not receive full marks simply because the application works.
+
+The primary objective is Infrastructure as Code.
+
+For example:
+
+Application works
+
+but
+
+resources manually created
+
+should receive lower IaC marks.
+
+Whereas:
+
+Terraform Code
+
+↓
+
+terraform apply
+
+↓
+
+Complete Infrastructure
+
+↓
+
+Working Application
+
+demonstrates the actual objective of the project.
+
+38. Questions Students Must Answer in Their Report
+
+Students should answer the following questions:
+
+What is Infrastructure as Code?
+
+What problem does IaC solve?
+
+Why is Terraform called a declarative IaC tool?
+
+What is a Terraform provider?
+
+What is a Terraform resource?
+
+What is a Terraform variable?
+
+What is a Terraform output?
+
+What is Terraform state?
+
+What happens during terraform init?
+
+What happens during terraform plan?
+
+What happens during terraform apply?
+
+What happens during terraform destroy?
+
+Why should infrastructure not be modified manually after Terraform manages it?
+
+Why should API tokens not be stored in Terraform source code?
+
+What is a KV database?
+
+Why was serverless computing selected for this project?
+
+What is CI/CD?
+
+What role does GitHub Actions perform?
+
+How can Terraform recreate infrastructure after deletion?
+
+What is infrastructure drift?
+
+39. Suggested Viva Questions
+
+Basic
+
+Q1. What is IaC?
+
+Infrastructure as Code is the practice of defining and managing infrastructure using machine-readable configuration files rather than manually creating resources.
+
+Q2. Which IaC tool have you used?
+
+Terraform.
+
+Q3. Which cloud provider have you used?
+
+Cloudflare.
+
+Q4. Which compute service have you used?
+
+Cloudflare Workers.
+
+Q5. Which storage service have you used?
+
+Cloudflare Workers KV.
+
+Intermediate
+
+Q6. What does terraform init do?
+
+It initializes the Terraform working directory and downloads required providers/modules.
+
+Q7. What does terraform plan do?
+
+It compares the desired Terraform configuration against current infrastructure/state and displays the changes Terraform proposes.
+
+Q8. What does terraform apply do?
+
+It performs the planned infrastructure changes.
+
+Q9. What does terraform destroy do?
+
+It removes infrastructure resources managed by the Terraform configuration.
+
+Q10. What is Terraform state?
+
+Terraform state records information that Terraform uses to associate declared resources with actual infrastructure.
+
+Advanced
+
+Q11. What is infrastructure drift?
+
+Infrastructure drift occurs when the real infrastructure differs from the infrastructure defined in Terraform.
+
+Q12. What happens if someone manually changes a Terraform-managed resource?
+
+Terraform may detect the difference during the next plan and attempt to restore or reconcile the resource with the declared configuration.
+
+Q13. Why use variables?
+
+Variables make Terraform configurations reusable and reduce hard-coded configuration.
+
+Q14. Why use modules?
+
+Modules provide reusable and organized infrastructure components.
+
+Q15. What advantage does Git provide for IaC?
+
+Git provides version history, collaboration, auditing, rollback, and change tracking for infrastructure configuration.
+
+40. Final Expected Outcome
+
+After successful completion, students should be able to demonstrate the complete sequence:
+
+Write Infrastructure Code
+
+↓
+
+terraform init
+
+↓
+
+terraform validate
+
+↓
+
+terraform plan
+
+↓
+
+terraform apply
+
+↓
+
+Infrastructure Created
+
+↓
+
+Application Running
+
+↓
+
+Modify Configuration
+
+↓
+
+terraform plan
+
+↓
+
+terraform apply
+
+↓
+
+Infrastructure Updated
+
+↓
+
+terraform destroy
+
+↓
+
+Infrastructure Removed
+
+↓
+
+terraform apply
+
+↓
+
+Infrastructure Recreated
+
+The key learning outcome is that:
+
+The infrastructure required by an application can be created, modified, removed, version-controlled, and recreated automatically through code rather than manual configuration.
+
+41. Suggested Duration
+
+The project can be completed over approximately 3–4 weeks.
+
+Week 1
+
+IaC concepts, Terraform installation, Cloudflare account, provider configuration and basic Terraform commands.
+
+Week 2
+
+Worker, Workers KV, Terraform resources and application development.
+
+Week 3
+
+CRUD operations, testing, Git/GitHub and infrastructure modification.
+
+Week 4
+
+GitHub Actions, destroy/recreate experiment, report preparation and final viva.
+
+42. Submission Title
+
+Students should submit the project using the title:
+
+“Automated Deployment of a Serverless Student Task Management Application Using Terraform-Based Infrastructure as Code”
+
+Core Requirement
+
+The project will be evaluated primarily on the student's ability to demonstrate:
+
+Infrastructure Definition → Automated Provisioning → Version Control → Modification → CI/CD → Destruction → Reproducible Recreation
+
+rather than only on the graphical appearance of the Task Management application.

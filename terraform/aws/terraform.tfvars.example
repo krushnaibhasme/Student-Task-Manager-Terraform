@@ -1,0 +1,30 @@
+# ==============================================================================
+# AWS Student Task Manager - Terraform Variables Configuration Template
+# ==============================================================================
+
+# Target AWS Region
+aws_region   = "us-east-1"
+project_name = "student-task-manager"
+environment  = "prod"
+
+# Networking (VPC & Subnets)
+vpc_cidr             = "10.0.0.0/16"
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.10.0/24", "10.0.20.0/24"]
+
+# EC2 Compute Tier
+instance_type = "t3.micro"
+# key_name    = "my-aws-keypair" # Set if you want SSH access
+admin_cidr    = "0.0.0.0/0"      # Restrict to your public IP (e.g. 203.0.113.4/32)
+
+# RDS Database Tier
+db_engine          = "postgres" # Options: postgres or mysql
+db_instance_class  = "db.t3.micro"
+db_name            = "student_tasks_db"
+db_username        = "taskadmin"
+db_password        = "StudentTasksPass2026!" # Choose a secure password
+
+# Architecture Tiers to Enable
+enable_ec2_rds     = true
+enable_serverless  = true
+enable_monitoring  = true

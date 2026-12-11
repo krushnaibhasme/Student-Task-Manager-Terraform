@@ -1,0 +1,33 @@
+# ==============================================================================
+# Student Task Manager - Terraform Variables Configuration Example
+#
+# INSTRUCTIONS:
+# 1. Copy this file to "terraform.tfvars":
+#    cp terraform.tfvars.example terraform.tfvars
+# 2. Fill in your Cloudflare credentials below.
+# 3. DO NOT commit "terraform.tfvars" to version control (it is in .gitignore).
+# ==============================================================================
+
+# Required: Cloudflare Authentication
+# Create a Custom Token in Cloudflare Dashboard > My Profile > API Tokens
+# Required permissions:
+# - Account > Workers KV Storage > Edit
+# - Account > Workers Scripts > Edit
+# - Account > Account Settings > Read
+cloudflare_api_token  = "YOUR_CLOUDFLARE_API_TOKEN"
+
+# Required: Cloudflare Account ID
+# Found on the right sidebar of the Cloudflare Dashboard (Account ID)
+cloudflare_account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+
+# Project & Deployment Configuration
+project_name        = "student-task-manager"
+environment         = "prod"
+worker_name         = "student-task-manager"
+compatibility_date  = "2024-04-01"
+enable_workers_dev  = true
+
+# (Optional) Custom Domain Configuration
+# Leave as null to use the free *.workers.dev subdomain route
+# zone_id       = "your_cloudflare_zone_id_here"
+# custom_domain = "tasks.yourdomain.com"
