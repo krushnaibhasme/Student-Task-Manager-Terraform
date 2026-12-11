@@ -465,3 +465,5 @@ When prompted, type `yes`. Terraform will cleanly delete:
 
 ## 📄 License
 This project is open-source and available under the [MIT License](LICENSE).
+# Student-Task-Manager-Terraform
+Automated deployment of a serverless student task management application using Terraform and Cloudflare Workers.
